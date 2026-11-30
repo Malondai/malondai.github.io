@@ -44,6 +44,73 @@
             "icon": "systems"
         }
     ],
+    "techStack": {
+        "items": [
+            {
+                "num": "01",
+                "category": "BACKEND",
+                "specialty": "SCALABLE APIS & MULTI-TENANT SAAS",
+                "skills": [
+                    "PHP 8+",
+                    "Laravel",
+                    "Python",
+                    "FastAPI",
+                    "Django",
+                    "Spring Boot"
+                ]
+            },
+            {
+                "num": "02",
+                "category": "FRONTEND",
+                "specialty": "COMPONENT SYSTEMS & OFFLINE PWA",
+                "skills": [
+                    "Vue 3",
+                    "TypeScript",
+                    "Inertia.js",
+                    "React",
+                    "Astro",
+                    "Tailwind CSS"
+                ]
+            },
+            {
+                "num": "03",
+                "category": "DATABASE",
+                "specialty": "TENANT ISOLATION & FINANCIAL INTEGRITY",
+                "skills": [
+                    "PostgreSQL (RLS)",
+                    "MySQL",
+                    "Redis",
+                    "Query Optimization"
+                ]
+            },
+            {
+                "num": "04",
+                "category": "INFRA & AI",
+                "specialty": "AUTOMATED DELIVERY & SPEC-DRIVEN WORKFLOW",
+                "skills": [
+                    "Docker",
+                    "GitHub Actions",
+                    "Linux VPS",
+                    "Spec-Driven AI / MCP"
+                ]
+            }
+        ],
+        "summary": [
+            {
+                "label": "CORE SPECIALTY",
+                "value": "Multi-Tenant SaaS & Enterprise ERP"
+            },
+            {
+                "label": "DATA & SECURITY",
+                "value": "PostgreSQL RLS & Atomic Transactions"
+            },
+            {
+                "label": "ENGINEERING",
+                "value": "Clean Architecture & AI-Assisted Delivery"
+            }
+        ],
+        "footnote": "SOLID & REPOSITORY PATTERN · MULTI-TENANT RLS · ATOMIC TRANSACTIONS"
+    },
     "process": [
         {
             "num": "01",

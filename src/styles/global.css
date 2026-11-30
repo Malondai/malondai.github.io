@@ -127,6 +127,11 @@
     animation: expCardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.tech-stack-row-animate {
+    opacity: 0;
+    animation: expCardEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .exp-node {
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
 }
@@ -305,6 +310,7 @@
     .process-progress-ring.is-running,
     .exp-rail-base.is-animating,
     .exp-card-animate,
+    .tech-stack-row-animate,
     .archive-card-item,
     .modal-tag-animate {
         animation: none;

@@ -7,7 +7,14 @@ import Experience from "../components/Experience.astro";
 import About from "../components/About.astro";
 import "../styles/global.css";
 
-const { profile, services, process, experiences, projects } = data;
+const {
+    profile,
+    services,
+    techStack,
+    process,
+    experiences,
+    projects,
+} = data;
 ---
 
 <Layout>
@@ -150,6 +157,7 @@ const { profile, services, process, experiences, projects } = data;
                 <Experience
                     services={services}
                     process={process}
+                    techStack={techStack}
                     experiences={experiences}
                 />
                 <About profile={profile} />
@@ -323,30 +331,52 @@ const { profile, services, process, experiences, projects } = data;
             }
         });
 
-        // 2. Toggle MY PROCESS vs WORK EXPERIENCE
+        // 2. Toggle MY PROCESS | TECH STACK | WORK EXPERIENCE
         const tabProcess = document.getElementById("tab-process");
+        const tabTechStack = document.getElementById("tab-tech-stack");
         const tabExperience = document.getElementById("tab-experience");
         const panelProcess = document.getElementById("panel-process");
+        const panelTechStack = document.getElementById("panel-tech-stack");
         const panelExperience = document.getElementById("panel-experience");
+        const techStackRows = document.querySelectorAll(".tech-stack-row");
 
-        tabProcess?.addEventListener("click", () => {
-            panelProcess?.classList.remove("hidden");
-            panelExperience?.classList.add("hidden");
-            tabProcess.classList.add("border-[#0A3C9F]", "text-[#0A3C9F]", "font-extrabold");
-            tabProcess.classList.remove("border-transparent", "text-[#0A3C9F]/55");
-            tabExperience?.classList.remove("border-[#0A3C9F]", "text-[#0A3C9F]", "font-extrabold");
-            tabExperience?.classList.add("border-transparent", "text-[#0A3C9F]/55");
-        });
+        const switchEditorialTab = (activeKey: "process" | "tech-stack" | "experience") => {
+            const tabConfig = [
+                { key: "process", tab: tabProcess, panel: panelProcess },
+                { key: "tech-stack", tab: tabTechStack, panel: panelTechStack },
+                { key: "experience", tab: tabExperience, panel: panelExperience },
+            ] as const;
 
-        tabExperience?.addEventListener("click", () => {
-            panelExperience?.classList.remove("hidden");
-            panelProcess?.classList.add("hidden");
-            tabExperience.classList.add("border-[#0A3C9F]", "text-[#0A3C9F]", "font-extrabold");
-            tabExperience.classList.remove("border-transparent", "text-[#0A3C9F]/55");
-            tabProcess?.classList.remove("border-[#0A3C9F]", "text-[#0A3C9F]", "font-extrabold");
-            tabProcess?.classList.add("border-transparent", "text-[#0A3C9F]/55");
-            playExperienceEntrance();
-        });
+            tabConfig.forEach(({ key, tab, panel }) => {
+                const isActive = key === activeKey;
+                panel?.classList.toggle("hidden", !isActive);
+                tab?.setAttribute("aria-selected", isActive ? "true" : "false");
+
+                if (isActive) {
+                    tab?.classList.add("border-[#0A3C9F]", "text-[#0A3C9F]", "font-extrabold");
+                    tab?.classList.remove("border-transparent", "text-[#0A3C9F]/55", "font-bold");
+                } else {
+                    tab?.classList.remove("border-[#0A3C9F]", "text-[#0A3C9F]", "font-extrabold");
+                    tab?.classList.add("border-transparent", "text-[#0A3C9F]/55", "font-bold");
+                }
+            });
+
+            if (activeKey === "tech-stack") {
+                techStackRows.forEach((row) => {
+                    row.classList.remove("tech-stack-row-animate");
+                    void (row as HTMLElement).getBoundingClientRect();
+                    row.classList.add("tech-stack-row-animate");
+                });
+            }
+
+            if (activeKey === "experience") {
+                playExperienceEntrance();
+            }
+        };
+
+        tabProcess?.addEventListener("click", () => switchEditorialTab("process"));
+        tabTechStack?.addEventListener("click", () => switchEditorialTab("tech-stack"));
+        tabExperience?.addEventListener("click", () => switchEditorialTab("experience"));
 
         // 2b. Interactive Experience Timeline Accordion + Entrance & Rail Animations
         const expItems = document.querySelectorAll(".exp-accordion-item");

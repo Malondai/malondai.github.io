@@ -11,6 +11,24 @@ interface ProcessItem {
     desc: string;
 }
 
+interface TechStackRow {
+    num: string;
+    category: string;
+    specialty: string;
+    skills: string[];
+}
+
+interface TechStackSummaryItem {
+    label: string;
+    value: string;
+}
+
+interface TechStackData {
+    items: TechStackRow[];
+    summary: TechStackSummaryItem[];
+    footnote: string;
+}
+
 interface ExperienceSubRole {
     title: string;
     period: string;
@@ -31,14 +49,20 @@ interface ExperienceItem {
 interface Props {
     services: ServiceItem[];
     process: ProcessItem[];
+    techStack: TechStackData;
     experiences: ExperienceItem[];
 }
 
-const { services, process, experiences } = Astro.props;
+const {
+    services,
+    process,
+    techStack,
+    experiences,
+} = Astro.props;
 ---
 
 <section id="services-process" class="grid grid-cols-1 lg:grid-cols-12 border-b border-[#CFC6B8] bg-[#F4EFE6]">
-    <!-- LEFT COLUMN: SERVICES + EDITORIAL QUOTE (5 cols on lg) -->
+    <!-- LEFT COLUMN: SERVICES + EDITORIAL QUOTE (5 cols on lg — ~42%) -->
     <div class="lg:col-span-5 px-5 sm:px-10 lg:px-12 py-7 sm:py-10 border-b lg:border-b-0 lg:border-r border-[#CFC6B8] flex flex-col justify-between">
         <div>
             <h2 class="text-xs sm:text-base md:text-[17px] font-extrabold tracking-[0.08em] text-[#0A3C9F] uppercase mb-5 sm:mb-6">
@@ -52,21 +76,21 @@ const { services, process, experiences } = Astro.props;
                             <!-- Royal Blue Circle Icon -->
                             <div class="w-10 h-10 rounded-full bg-[#0A3C9F] text-[#F4EFE6] flex items-center justify-center shrink-0 shadow-xs">
                                 {s.icon === "web" && (
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect x="3" y="3" width="18" height="18" rx="2" />
                                         <path d="M3 9h18" />
                                         <path d="M9 21V9" />
                                     </svg>
                                 )}
                                 {s.icon === "architecture" && (
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <polygon points="12 2 2 7 12 12 22 7 12 2" />
                                         <polyline points="2 17 12 22 22 17" />
                                         <polyline points="2 12 12 17 22 12" />
                                     </svg>
                                 )}
                                 {s.icon === "api" && (
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M12 2v4" />
                                         <path d="M12 18v4" />
                                         <path d="M4.93 4.93l2.83 2.83" />
@@ -77,7 +101,7 @@ const { services, process, experiences } = Astro.props;
                                     </svg>
                                 )}
                                 {s.icon === "systems" && (
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect x="3" y="3" width="7" height="7" rx="1" />
                                         <rect x="14" y="3" width="7" height="7" rx="1" />
                                         <rect x="14" y="14" width="7" height="7" rx="1" />
@@ -112,23 +136,44 @@ const { services, process, experiences } = Astro.props;
         </div>
     </div>
 
-    <!-- RIGHT COLUMN: MY PROCESS + WORK EXPERIENCE SWITCHER (7 cols on lg) -->
+    <!-- RIGHT COLUMN: MY PROCESS | TECH STACK | EXPERIENCE SWITCHER (7 cols on lg — ~58%) -->
     <div class="lg:col-span-7 px-5 sm:px-10 lg:px-12 py-7 sm:py-10 flex flex-col">
-        <!-- Header with subtle switcher between MY PROCESS and EXPERIENCE -->
+        <!-- Header with subtle switcher between MY PROCESS, TECH STACK and EXPERIENCE -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-5 sm:mb-6">
-            <div class="flex items-center gap-2.5 sm:gap-4">
+            <div
+                class="flex flex-wrap items-center gap-x-2.5 sm:gap-x-3.5 gap-y-1.5"
+                role="tablist"
+                aria-label="Process, Tech Stack, and Experience"
+            >
                 <button
                     type="button"
                     id="tab-process"
-                    class="text-xs sm:text-base md:text-[17px] font-extrabold tracking-[0.08em] text-[#0A3C9F] uppercase cursor-pointer border-b-2 border-[#0A3C9F] pb-0.5 transition-all"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel-process"
+                    class="text-xs sm:text-sm md:text-[15px] font-extrabold tracking-[0.08em] text-[#0A3C9F] uppercase cursor-pointer border-b-2 border-[#0A3C9F] pb-0.5 transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0A3C9F]/45 focus-visible:rounded-xs"
                 >
                     MY PROCESS
                 </button>
-                <span class="text-[#CFC6B8]">|</span>
+                <span class="text-[#CFC6B8]" aria-hidden="true">|</span>
+                <button
+                    type="button"
+                    id="tab-tech-stack"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-tech-stack"
+                    class="text-xs sm:text-sm md:text-[15px] font-bold tracking-[0.08em] text-[#0A3C9F]/55 hover:text-[#0A3C9F] uppercase cursor-pointer pb-0.5 border-b-2 border-transparent transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0A3C9F]/45 focus-visible:rounded-xs"
+                >
+                    TECH STACK
+                </button>
+                <span class="text-[#CFC6B8]" aria-hidden="true">|</span>
                 <button
                     type="button"
                     id="tab-experience"
-                    class="text-xs sm:text-sm font-bold tracking-[0.08em] text-[#0A3C9F]/55 hover:text-[#0A3C9F] uppercase cursor-pointer pb-0.5 border-b-2 border-transparent transition-all"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-experience"
+                    class="text-xs sm:text-sm md:text-[15px] font-bold tracking-[0.08em] text-[#0A3C9F]/55 hover:text-[#0A3C9F] uppercase cursor-pointer pb-0.5 border-b-2 border-transparent transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0A3C9F]/45 focus-visible:rounded-xs"
                 >
                     EXPERIENCE ({experiences.length})
                 </button>
@@ -138,7 +183,7 @@ const { services, process, experiences } = Astro.props;
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[10.5px] sm:text-[11px] font-bold tracking-[0.1em] sm:tracking-[0.12em] text-[#0A3C9F] uppercase hover:underline underline-offset-4 inline-flex items-center gap-1"
+                class="text-[10.5px] sm:text-[11px] font-bold tracking-[0.1em] sm:tracking-[0.12em] text-[#0A3C9F] uppercase hover:underline underline-offset-4 inline-flex items-center gap-1 shrink-0"
             >
                 <span>RÉSUMÉ PDF</span>
                 <span>↗</span>
@@ -146,36 +191,43 @@ const { services, process, experiences } = Astro.props;
         </div>
 
         <!-- PANEL 1: MY PROCESS (Interactive Synchronized List + Animated Chevron Wheel) -->
-        <div id="panel-process" class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center pt-1">
-            <!-- Process 01 - 04 Interactive List -->
-            <div class="sm:col-span-6 space-y-2 sm:space-y-2.5">
-                {
-                    process.map((step, idx) => (
-                        <button
-                            type="button"
-                            class="process-step-item w-full text-left flex items-start gap-3.5 sm:gap-4 px-3 py-2.5 rounded-r-lg cursor-pointer"
-                            data-step={idx}
-                            data-active={idx === 0 ? "true" : "false"}
-                        >
-                            <span class="font-serif text-[#0A3C9F] text-2xl sm:text-[30px] leading-none font-normal w-7 sm:w-8 shrink-0">
-                                {step.num}
-                            </span>
-                            <div>
-                                <h3 class="text-xs sm:text-[13px] font-extrabold tracking-[0.08em] text-[#0A3C9F] uppercase">
-                                    {step.title}
-                                </h3>
-                                <p class="text-xs text-[#3A3F47] leading-[1.55] mt-0.5 sm:max-w-[230px]">
-                                    {step.desc}
-                                </p>
-                            </div>
-                        </button>
-                    ))
-                }
-            </div>
+        <div
+            id="panel-process"
+            role="tabpanel"
+            aria-labelledby="tab-process"
+            class="flex-1 pt-1"
+        >
+            <div class="h-full flex flex-col justify-center">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                <!-- Process 01 - 04 Interactive List -->
+                <div class="sm:col-span-6 space-y-2 sm:space-y-2.5">
+                    {
+                        process.map((step, idx) => (
+                            <button
+                                type="button"
+                                class="process-step-item w-full text-left flex items-start gap-3.5 sm:gap-4 px-3 py-2.5 rounded-r-lg cursor-pointer"
+                                data-step={idx}
+                                data-active={idx === 0 ? "true" : "false"}
+                            >
+                                <span class="font-serif text-[#0A3C9F] text-2xl sm:text-[30px] leading-none font-normal w-7 sm:w-8 shrink-0">
+                                    {step.num}
+                                </span>
+                                <div>
+                                    <h3 class="text-xs sm:text-[13px] font-extrabold tracking-[0.08em] text-[#0A3C9F] uppercase">
+                                        {step.title}
+                                    </h3>
+                                    <p class="text-xs text-[#3A3F47] leading-[1.55] mt-0.5 sm:max-w-[230px]">
+                                        {step.desc}
+                                    </p>
+                                </div>
+                            </button>
+                        ))
+                    }
+                </div>
 
-            <!-- 4-Segment Circular Chevron Process Wheel Diagram (Interactive + Clockwise Animated) -->
-            <div class="sm:col-span-6 flex flex-col items-center justify-center pt-2 sm:pt-0">
-                <div id="process-wheel-container" class="relative w-56 h-56 sm:w-64 sm:h-64 xl:w-[290px] xl:h-[290px] select-none">
+                <!-- 4-Segment Circular Chevron Process Wheel Diagram (Interactive + Clockwise Animated) -->
+                <div class="sm:col-span-6 flex flex-col items-center justify-center pt-2 sm:pt-0">
+                    <div id="process-wheel-container" class="relative w-56 h-56 sm:w-64 sm:h-64 xl:w-[290px] xl:h-[290px] select-none">
                     <svg viewBox="0 0 300 300" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
                         <!--
                             Clockwise chevron flow around center (150, 150):
@@ -280,10 +332,92 @@ const { services, process, experiences } = Astro.props;
                     <span id="process-active-label">01 · DISCOVER</span>
                 </div>
             </div>
+            </div>
+            </div>
         </div>
 
-        <!-- PANEL 2: INTERACTIVE EDITORIAL TIMELINE ACCORDION + CAREER STATS -->
-        <div id="panel-experience" class="hidden pt-1">
+        <!-- PANEL 2: TECH STACK (Vertical 01–04 Editorial List + 3-Col Summary Strip + Footer) -->
+        <div
+            id="panel-tech-stack"
+            role="tabpanel"
+            aria-labelledby="tab-tech-stack"
+            class="hidden flex-1 pt-1"
+        >
+            <div class="h-full flex flex-col justify-between">
+                <ol class="divide-y divide-[#CFC6B8]/75">
+                    {
+                        techStack.items.map((row, idx) => (
+                            <li
+                                class="tech-stack-row flex items-start gap-3.5 sm:gap-4 py-3.5 first:pt-1.5 last:pb-3.5 -mx-2 px-2 transition-colors duration-200 hover:bg-[#EFE8DC]/50"
+                                style={`animation-delay: ${idx * 60}ms;`}
+                            >
+                                <span class="font-serif text-[#0A3C9F] text-2xl sm:text-[30px] leading-none font-normal w-7 sm:w-8 shrink-0">
+                                    {row.num}
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap sm:flex-nowrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                                        <h3 class="text-xs sm:text-[13px] font-extrabold tracking-[0.08em] text-[#0A3C9F] uppercase shrink-0">
+                                            {row.category}
+                                        </h3>
+                                        <span class="text-[9.5px] sm:text-[10px] font-semibold tracking-[0.14em] text-[#2A2E35] uppercase opacity-55 sm:text-right">
+                                            {row.specialty}
+                                        </span>
+                                    </div>
+                                    <p class="text-xs sm:text-[12.5px] text-[#3A3F47] leading-[1.6] mt-1">
+                                        {row.skills.map((skill, sIdx) => (
+                                            <>
+                                                {sIdx > 0 && (
+                                                    <span
+                                                        class="mx-1.5 text-[#0A3C9F]/40 select-none"
+                                                        aria-hidden="true"
+                                                    >
+                                                        ·
+                                                    </span>
+                                                )}
+                                                <span>{skill}</span>
+                                            </>
+                                        ))}
+                                    </p>
+                                </div>
+                            </li>
+                        ))
+                    }
+                </ol>
+
+                <!-- Bottom Block: 3-Column Architectural Summary Strip + Footer Caption -->
+                <div class="mt-4">
+                    <div class="tech-stack-row grid grid-cols-1 sm:grid-cols-3 border-t border-[#CFC6B8]/75 pt-4 gap-y-3 sm:gap-y-0" style="animation-delay: 240ms;">
+                        {
+                            techStack.summary.map((item, idx) => (
+                                <div
+                                    class:list={[
+                                        idx < techStack.summary.length - 1 &&
+                                            "sm:border-r sm:border-[#CFC6B8]/75 sm:pr-4",
+                                        idx > 0 && "sm:pl-4",
+                                    ]}
+                                >
+                                    <span class="block text-[9.5px] font-extrabold tracking-[0.14em] text-[#0A3C9F]/70 uppercase">
+                                        {item.label}
+                                    </span>
+                                    <span class="block text-[11.5px] sm:text-xs font-medium text-[#2A2E35] leading-[1.45] mt-1">
+                                        {item.value}
+                                    </span>
+                                </div>
+                            ))
+                        }
+                    </div>
+
+                    <!-- Subtle Single-Line Editorial Footer (Aligned with Process Wheel Caption) -->
+                    <div class="mt-4 pt-3 border-t border-[#CFC6B8]/75 flex items-center gap-2 text-[9.5px] sm:text-[10px] font-bold tracking-[0.12em] uppercase text-[#0A3C9F]/75">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#0A3C9F] shrink-0" aria-hidden="true"></span>
+                        <span>{techStack.footnote}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 3: INTERACTIVE EDITORIAL TIMELINE ACCORDION + CAREER STATS -->
+        <div id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" class="hidden pt-1">
             <!-- Mini Editorial Career Stats Strip (Count-up on tab open) -->
             <div class="grid grid-cols-3 border border-[#CFC6B8] rounded-lg bg-[#EFE8DC]/75 divide-x divide-[#CFC6B8] mb-5">
                 <div class="px-1.5 sm:px-3 py-2.5 text-center">
