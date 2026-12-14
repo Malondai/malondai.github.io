@@ -2,6 +2,7 @@
 interface ServiceItem {
     title: string;
     subtitle: string;
+    desc?: string;
     icon: string;
 }
 
@@ -24,6 +25,7 @@ interface TechStackSummaryItem {
 }
 
 interface TechStackData {
+    coreSkills?: string[];
     items: TechStackRow[];
     summary: TechStackSummaryItem[];
     footnote: string;
@@ -59,6 +61,17 @@ const {
     techStack,
     experiences,
 } = Astro.props;
+
+const coreSkillSet = new Set(
+    techStack.coreSkills || [
+        "Laravel",
+        "Vue 3",
+        "FastAPI",
+        "PostgreSQL (RLS)",
+        "TypeScript",
+        "Tailwind CSS",
+    ]
+);
 ---
 
 <section id="services-process" class="grid grid-cols-1 lg:grid-cols-12 border-b border-[#CFC6B8] bg-[#F4EFE6]">
@@ -229,14 +242,6 @@ const {
                 <div class="sm:col-span-6 flex flex-col items-center justify-center pt-2 sm:pt-0">
                     <div id="process-wheel-container" class="relative w-56 h-56 sm:w-64 sm:h-64 xl:w-[290px] xl:h-[290px] select-none">
                     <svg viewBox="0 0 300 300" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
-                        <!--
-                            Clockwise chevron flow around center (150, 150):
-                            0: Top-Left (01 DISCOVER — Magnifying Glass, Royal Blue)
-                            1: Top-Right (02 DEFINE — Architecture Hierarchy Tree, Warm Sand)
-                            2: Bottom-Right (03 DEVELOP — Pen/Code Nib, Royal Blue)
-                            3: Bottom-Left (04 DELIVER — Checkmark Circle, Warm Sand)
-                        -->
-
                         <!-- Step 0: Top-Left Segment (01 DISCOVER) -->
                         <g class="process-wheel-segment" data-step="0" data-active="true" role="button" tabindex="0" aria-label="01 Discover">
                             <path
@@ -316,7 +321,7 @@ const {
                             transform="rotate(-90 150 150)"
                         />
 
-                        <!-- Center 8-Point Starburst Icon (Rotates 45deg smoothly on each step transition) -->
+                        <!-- Center 8-Point Starburst Icon -->
                         <g id="process-starburst" class="process-starburst" stroke="#0A3C9F" stroke-width="1.6" stroke-linecap="round">
                             <line x1="150" y1="126" x2="150" y2="174" />
                             <line x1="126" y1="150" x2="174" y2="150" />
@@ -336,7 +341,7 @@ const {
             </div>
         </div>
 
-        <!-- PANEL 2: TECH STACK (Vertical 01–04 Editorial List + 3-Col Summary Strip + Footer) -->
+        <!-- PANEL 2: TECH STACK (Pill/Tag Badges with High-Contrast Core Stack Highlighting) -->
         <div
             id="panel-tech-stack"
             role="tabpanel"
@@ -344,45 +349,63 @@ const {
             class="hidden flex-1 pt-1"
         >
             <div class="h-full flex flex-col justify-between">
-                <ol class="divide-y divide-[#CFC6B8]/75">
-                    {
-                        techStack.items.map((row, idx) => (
-                            <li
-                                class="tech-stack-row flex items-start gap-3.5 sm:gap-4 py-3.5 first:pt-1.5 last:pb-3.5 -mx-2 px-2 transition-colors duration-200 hover:bg-[#EFE8DC]/50"
-                                style={`animation-delay: ${idx * 60}ms;`}
-                            >
-                                <span class="font-serif text-[#0A3C9F] text-2xl sm:text-[30px] leading-none font-normal w-7 sm:w-8 shrink-0">
-                                    {row.num}
-                                </span>
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex flex-wrap sm:flex-nowrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                                        <h3 class="text-xs sm:text-[13px] font-extrabold tracking-[0.08em] text-[#0A3C9F] uppercase shrink-0">
-                                            {row.category}
-                                        </h3>
-                                        <span class="text-[9.5px] sm:text-[10px] font-semibold tracking-[0.14em] text-[#2A2E35] uppercase opacity-55 sm:text-right">
-                                            {row.specialty}
-                                        </span>
+                <div>
+                    <!-- Legend: Core Stack vs Supporting -->
+                    <div class="flex flex-wrap items-center justify-end gap-3 mb-3 text-[10px] font-semibold tracking-[0.08em] uppercase text-[#3A3F47]">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#0A3C9F]" aria-hidden="true"></span>
+                            <span class="text-[#0A3C9F] font-bold">Core Stack</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#EFE8DC] border border-[#CFC6B8]" aria-hidden="true"></span>
+                            <span>Ecosystem</span>
+                        </span>
+                    </div>
+
+                    <ol class="divide-y divide-[#CFC6B8]/75">
+                        {
+                            techStack.items.map((row, idx) => (
+                                <li
+                                    class="tech-stack-row flex items-start gap-3.5 sm:gap-4 py-3.5 first:pt-1.5 last:pb-3.5 -mx-2 px-2 transition-colors duration-200 hover:bg-[#EFE8DC]/50 rounded-lg"
+                                    style={`animation-delay: ${idx * 60}ms;`}
+                                >
+                                    <span class="font-serif text-[#0A3C9F] text-2xl sm:text-[30px] leading-none font-normal w-7 sm:w-8 shrink-0">
+                                        {row.num}
+                                    </span>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex flex-wrap sm:flex-nowrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                                            <h3 class="text-xs sm:text-[13px] font-extrabold tracking-[0.08em] text-[#0A3C9F] uppercase shrink-0">
+                                                {row.category}
+                                            </h3>
+                                            <span class="text-[9.5px] sm:text-[10px] font-semibold tracking-[0.14em] text-[#2A2E35] uppercase opacity-55 sm:text-right">
+                                                {row.specialty}
+                                            </span>
+                                        </div>
+                                        <ul class="flex flex-wrap gap-1.5 mt-2">
+                                            {row.skills.map((skill) => {
+                                                const isCore = coreSkillSet.has(skill);
+                                                return (
+                                                    <li>
+                                                        <span
+                                                            class:list={[
+                                                                "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] tracking-[0.03em] border transition-colors",
+                                                                isCore
+                                                                    ? "bg-[#0A3C9F] text-[#F4EFE6] border-[#0A3C9F] font-bold shadow-2xs"
+                                                                    : "bg-[#EFE8DC] text-[#2A2E35] border-[#CFC6B8] font-medium hover:border-[#0A3C9F]/45",
+                                                            ]}
+                                                        >
+                                                            {skill}
+                                                        </span>
+                                                    </li>
+                                                );
+                                            })}
+                                        </ul>
                                     </div>
-                                    <p class="text-xs sm:text-[12.5px] text-[#3A3F47] leading-[1.6] mt-1">
-                                        {row.skills.map((skill, sIdx) => (
-                                            <>
-                                                {sIdx > 0 && (
-                                                    <span
-                                                        class="mx-1.5 text-[#0A3C9F]/40 select-none"
-                                                        aria-hidden="true"
-                                                    >
-                                                        ·
-                                                    </span>
-                                                )}
-                                                <span>{skill}</span>
-                                            </>
-                                        ))}
-                                    </p>
-                                </div>
-                            </li>
-                        ))
-                    }
-                </ol>
+                                </li>
+                            ))
+                        }
+                    </ol>
+                </div>
 
                 <!-- Bottom Block: 3-Column Architectural Summary Strip + Footer Caption -->
                 <div class="mt-4">
@@ -407,7 +430,7 @@ const {
                         }
                     </div>
 
-                    <!-- Subtle Single-Line Editorial Footer (Aligned with Process Wheel Caption) -->
+                    <!-- Subtle Single-Line Editorial Footer -->
                     <div class="mt-4 pt-3 border-t border-[#CFC6B8]/75 flex items-center gap-2 text-[9.5px] sm:text-[10px] font-bold tracking-[0.12em] uppercase text-[#0A3C9F]/75">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#0A3C9F] shrink-0" aria-hidden="true"></span>
                         <span>{techStack.footnote}</span>
@@ -458,7 +481,7 @@ const {
                 </div>
             </div>
 
-            <!-- Vertical Timeline Accordion (All collapsed cleanly by default) -->
+            <!-- Vertical Timeline Accordion -->
             <div id="exp-timeline-list" class="relative pl-7 sm:pl-8 space-y-2.5">
                 <!-- Continuous Base Hairline Rail -->
                 <div
@@ -467,7 +490,7 @@ const {
                     aria-hidden="true"
                 ></div>
 
-                <!-- Dynamic Royal Blue Active Progress Rail (glides to hovered/opened milestone) -->
+                <!-- Dynamic Royal Blue Active Progress Rail -->
                 <div
                     id="exp-rail-active"
                     class="exp-rail-active pointer-events-none absolute left-[9.5px] sm:left-[10.5px] top-4 w-[2px] bg-[#0A3C9F] rounded-full opacity-0"
@@ -562,7 +585,6 @@ const {
                                 <div class="exp-accordion-body">
                                     <div class="overflow-hidden">
                                         <div class="exp-detail-inner px-3 sm:px-4 pb-4 pt-2.5 border-t border-[#CFC6B8]/60 space-y-3.5">
-                                            {/* Nested Role Progression Sub-Timeline if multiple roles at same company */}
                                             {exp.roles && exp.roles.length > 0 ? (
                                                 <div class="relative pl-4 space-y-4">
                                                     <div

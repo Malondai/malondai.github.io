@@ -239,41 +239,32 @@
     animation: archiveCardReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Smooth Editorial Modal Open & Close Transitions */
-.editorial-modal {
-    display: flex;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.28s ease, visibility 0.28s ease;
+/* Native Modal <dialog> Styling & Top-Layer Scroll Containment */
+dialog.editorial-dialog:modal {
+    overscroll-behavior: contain;
+    border: none;
 }
 
-.editorial-modal[data-open="true"] {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+dialog.editorial-dialog::backdrop {
+    background-color: rgba(7, 29, 73, 0.78);
+    backdrop-filter: blur(3px);
+    overflow: hidden;
+    overscroll-behavior: contain;
 }
 
-.editorial-modal-panel {
-    opacity: 0;
-    transform: translateY(20px) scale(0.96);
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+dialog.editorial-dialog[open] .editorial-modal-panel {
+    animation: dialogPanelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.editorial-modal[data-open="true"] .editorial-modal-panel {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-}
-
-.modal-image-reveal {
-    transform: scale(1.03);
-    opacity: 0.75;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, opacity 0.35s ease 0.05s;
-}
-
-.editorial-modal[data-open="true"] .modal-image-reveal {
-    transform: scale(1);
-    opacity: 1;
+@keyframes dialogPanelEnter {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 @keyframes modalTagPop {
@@ -300,10 +291,7 @@
     .exp-detail-inner,
     .exp-rail-active,
     .exp-node,
-    .archive-drawer,
-    .editorial-modal,
-    .editorial-modal-panel,
-    .modal-image-reveal {
+    .archive-drawer {
         transition: none;
         transform: none !important;
     }
@@ -312,7 +300,8 @@
     .exp-card-animate,
     .tech-stack-row-animate,
     .archive-card-item,
-    .modal-tag-animate {
+    .modal-tag-animate,
+    dialog.editorial-dialog[open] .editorial-modal-panel {
         animation: none;
         opacity: 1;
     }

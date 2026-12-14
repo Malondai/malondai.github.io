@@ -7,6 +7,8 @@
         "avatar": "/athir-hero-v2.png",
         "avatarFallback": "/athir-new image.jpeg",
         "role": "FULLSTACK DEVELOPER",
+        "eyebrow": "PORTFOLIO / FULL-STACK & MULTI-TENANT SAAS ENGINEER",
+        "experienceYears": "10+ Years Experience",
         "shortBio": "I engineer digital experiences that are functional, scalable and human-centered. Specialized in Full-Stack Web & SaaS architecture.",
         "bio": "I’m a software engineer who loves turning complex problems into simple, digital tools. My journey started back in 2016 building desktop apps for accounting and government reporting, which eventually led me to the web. During my time at Ejen2u, I specialized in the SaaS multi-tenant architecture—an expertise I’ve since poured into my own projects like wishwash.id and Edeskel. Whether it's helping villages go digital or streamlining hospital management, I’m most at home when I’m bridging the gap between technology and real-world impact.",
         "email": "atir417@gmail.com",
@@ -16,6 +18,7 @@
         "sidebarTop": "CRAFTING DIGITAL EXPERIENCES",
         "sidebarLocation": "BASED IN MAKASSAR, WORKING WORLDWIDE",
         "sidebarAvailability": "AVAILABLE FOR FREELANCE & FULL-TIME",
+        "sidebarTagline": "ENGINEERING SCALABLE SYSTEMS · 2016 — 2026",
         "socials": {
             "github": "https://github.com/malondai",
             "linkedin": "https://linkedin.com/in/muhammad-mahatir-b8a9251a4",
@@ -45,16 +48,24 @@
         }
     ],
     "techStack": {
+        "coreSkills": [
+            "Laravel",
+            "Vue 3",
+            "FastAPI",
+            "PostgreSQL (RLS)",
+            "TypeScript",
+            "Tailwind CSS"
+        ],
         "items": [
             {
                 "num": "01",
                 "category": "BACKEND",
                 "specialty": "SCALABLE APIS & MULTI-TENANT SAAS",
                 "skills": [
-                    "PHP 8+",
                     "Laravel",
-                    "Python",
                     "FastAPI",
+                    "PHP 8+",
+                    "Python",
                     "Django",
                     "Spring Boot"
                 ]
@@ -66,10 +77,10 @@
                 "skills": [
                     "Vue 3",
                     "TypeScript",
+                    "Tailwind CSS",
                     "Inertia.js",
                     "React",
-                    "Astro",
-                    "Tailwind CSS"
+                    "Astro"
                 ]
             },
             {
@@ -140,44 +151,23 @@
             "company": "Ejen2u International Sdn. Bhd",
             "location": "Selangor, Malaysia (Remote Fulltime)",
             "url": "https://ejen2u.com/",
-            "roles": [
-                {
-                    "title": "Full-stack Developer",
-                    "period": "October 2023 — March 2026",
-                    "desc": [
-                        "Leverage Model-View-Controller (MVC) architecture to design and implement end-to-end features for SaaS applications, ensuring seamless data pipeline integration.",
-                        "Apply advanced problem-solving skills to identify system bottlenecks, optimize complex SQL queries, and deliver efficient technical solutions for large-scale data processing.",
-                        "Collaborate across the full technology stack to improve user interface responsiveness and develop interactive dashboards for business metrics monitoring.",
-                        "Manage complex data flows between frontend components and server-side logic, performing data cleaning and validation to ensure data integrity.",
-                        "Extracted and analyzed user behavioral data and transaction logs to provide actionable insights for product and feature improvements."
-                    ]
-                },
-                {
-                    "title": "Back End Developer",
-                    "period": "June 2022 — September 2023",
-                    "desc": [
-                        "Developed and maintained robust server-side logic using PHP and the Laravel framework, structuring complex databases for efficient data retrieval.",
-                        "Ensured code reliability and software quality through automated testing using PHPUnit.",
-                        "Built and optimized structured HTML components for seamless integration with backend services.",
-                        "Focused on database management, data warehousing concepts, and API development to support scalable application growth and data aggregation."
-                    ]
-                }
+            "desc": [
+                "Architected and shipped end-to-end multi-tenant SaaS features using Laravel, Vue.js, and React.js, unifying frontend workflows with reliable server-side pipelines.",
+                "Eliminated high-load bottlenecks by optimizing complex MySQL/PostgreSQL queries and data aggregations for large-scale transaction processing.",
+                "Built interactive business metrics dashboards and behavioral log analytics that turned transaction data into actionable product and revenue insights.",
+                "Engineered automated payment gateway and courier API integrations backed by PHPUnit automated tests to safeguard financial accuracy and fulfillment."
             ],
-            "desc": [],
             "tech": [
                 "PHP",
-                "HTML",
-                "JavaScript",
+                "Laravel",
+                "Vue.js",
+                "React.js",
                 "MySQL",
                 "PostgreSQL",
-                "Laravel",
                 "PHPUnit",
-                "React.js",
-                "Vue.js",
                 "REST API",
-                "N8N",
                 "Tailwind",
-                "Bootstrap",
+                "N8N",
                 "Payment Gateway Integration",
                 "Courier Integration"
             ]
@@ -239,7 +229,7 @@
             "desc": [
                 "Develop a Web-Based 'Smart Desa' Information System for Desa Buhung Bundang Kec. Bontotiro Kab. Bulukumba",
                 "Develop a Web-Based 'Smart Desa' Information System for Desa Lebang Manai, Kec. Rumbia Kab. Jeneponto",
-                "Develop a Web-Based Computer Test Assist Application for 'UPT Penilaian Potensi dan Komptensi' BKD Sulsel",
+                "Develop a Web-Based Computer Test Assist Application for 'UPT Penilaian Potensi dan Kompetensi' BKD Sulsel",
                 "Develop Desktop-Based Accounting Information Systems for PT. Adiatma Group"
             ],
             "tech": [
@@ -257,65 +247,128 @@
         {
             "title": "WISHWASH.ID",
             "category": "MULTI-TENANT SAAS WEB APP",
-            "shortDesc": "Multi-outlet laundry POS platform that makes order tracking effortless.",
+            "shortDesc": "Multi-outlet laundry POS platform with tenant isolation, live order tracking, and automated WhatsApp receipts.",
             "url": "https://wishwash.id",
             "mockup": "/projects/wishwash-mockup.png",
             "image": "/projects/wishwash.png",
+            "screenshots": [
+                {
+                    "label": "Showcase Mockup",
+                    "src": "/projects/wishwash-mockup.png"
+                },
+                {
+                    "label": "Live Dashboard",
+                    "src": "/projects/wishwash.png"
+                }
+            ],
             "featured": true,
-            "desc": "A robust multi-tenant SaaS Point of Sale (POS) specifically built for laundry businesses. It streamlines operations with real-time order tracking, automated customer notifications, and comprehensive financial reporting. The system uses a highly scalable database architecture to handle multiple business branches seamlessly within a single integrated platform.",
-            "tags": [
-                "PHP",
+            "desc": "A robust multi-tenant SaaS Point of Sale (POS) specifically built for laundry businesses. It streamlines operations with real-time order tracking, automated customer notifications, and comprehensive financial reporting across multiple branches.",
+            "challenge": "Growing laundry chains struggled with fragmented outlet records, manual paper receipts, and cross-branch revenue reconciliation errors when managing multiple locations under separate spreadsheets.",
+            "solution": "Engineered a multi-tenant Laravel + Inertia.js (Vue 3) platform backed by PostgreSQL Row-Level Security (RLS) and atomic ledger transactions, guaranteeing strict tenant data isolation alongside real-time financial reporting.",
+            "highlights": [
+                "Database-enforced tenant isolation via PostgreSQL RLS preventing cross-outlet data leaks.",
+                "Atomic POS checkout & cash-register transactions ensuring zero ledger discrepancies across branches.",
+                "Redis-queued WhatsApp status notifications and live customer order tracking links."
+            ],
+            "coreTags": [
                 "Laravel",
                 "Vue 3",
+                "PostgreSQL (RLS)"
+            ],
+            "tags": [
+                "Laravel",
+                "PHP 8+",
+                "Vue 3",
                 "Inertia.js",
-                "Tailwind",
-                "PostgreSQL",
+                "Tailwind CSS",
+                "PostgreSQL (RLS)",
                 "Redis",
-                "HTML",
                 "JavaScript"
             ]
         },
         {
             "title": "EDESKEL.ID",
             "category": "SMART VILLAGE PLATFORM",
-            "shortDesc": "Digital village governance app automating administration and citizen data.",
+            "shortDesc": "Digital village governance SaaS automating citizen correspondence, population registries, and public reporting.",
             "url": "https://edeskel.id",
             "mockup": "/projects/edeskel-mockup.png",
             "image": "/projects/edeskel.png",
+            "screenshots": [
+                {
+                    "label": "Mobile Portal",
+                    "src": "/projects/edeskel-mockup.png"
+                },
+                {
+                    "label": "Admin Interface",
+                    "src": "/projects/edeskel.png"
+                }
+            ],
             "featured": true,
-            "desc": "A dedicated multi-tenant SaaS platform designed to digitize village administration and correspondence. It empowers local governments by automating document generation, managing population data, and providing a centralized hub for village reports. Built to bridge the digital divide, it ensures secure and efficient data management for rural communities.",
-            "tags": [
-                "PHP",
+            "desc": "A dedicated multi-tenant SaaS platform designed to digitize village administration and correspondence. It empowers local governments by automating document generation, managing population data, and providing a centralized hub for village reports.",
+            "challenge": "Village offices relied on slow, error-prone manual document typing and scattered population archives, causing long citizen wait times and inconsistent administrative reporting.",
+            "solution": "Built a multi-tenant e-government platform with Laravel, Vue 3, and Inertia.js featuring template-driven automated correspondence, role-scoped approval workflows, and centralized citizen registries.",
+            "highlights": [
+                "Automated official letter & certificate generation synced directly with verified citizen profiles.",
+                "Multi-village tenant scoping with granular role permissions for village heads and staff.",
+                "Responsive citizen portal designed for low-bandwidth rural mobile access."
+            ],
+            "coreTags": [
                 "Laravel",
                 "Vue 3",
+                "Inertia.js"
+            ],
+            "tags": [
+                "Laravel",
+                "PHP 8+",
+                "Vue 3",
                 "Inertia.js",
-                "Tailwind",
+                "Tailwind CSS",
                 "MySQL",
-                "HTML",
                 "JavaScript"
             ]
         },
         {
-            "title": "CRM SYSTEM",
-            "category": "DASHBOARD & AI ANALYTICS",
-            "shortDesc": "Analytics dashboard for sales pipelines, data visualization and AI reporting.",
-            "url": "https://crm-apps.wishwash.id/",
+            "title": "CRM METALTEK",
+            "category": "MACHINERY ERP & AI ANALYTICS",
+            "shortDesc": "Industrial machinery ERP & CRM with milestone billing guards, warehouse stock pulse, and Executive AI Briefing.",
+            "url": "#",
+            "demoNote": "Private / Internal Enterprise Deployment",
             "mockup": "/projects/crm-mockup.png",
             "image": "/projects/crm.png",
+            "screenshots": [
+                {
+                    "label": "Executive Tablet View",
+                    "src": "/projects/crm-mockup.png"
+                },
+                {
+                    "label": "Control Panel",
+                    "src": "/projects/crm.png"
+                }
+            ],
             "featured": true,
-            "desc": "A production-deployed Customer Relationship Management (CRM) platform designed to streamline client workflows, sales tracking, and operational automation.",
-            "tags": [
+            "desc": "A production-deployed Machinery ERP & CRM platform engineered to unify high-value industrial sales pipelines, warehouse inventory movements, milestone invoicing, and AI-assisted executive decision-making.",
+            "challenge": "Industrial machinery sales involve multi-stage quotations, critical spare-part/machine stock thresholds, and milestone payment schedules where billing errors or stagnant deals directly impact cash flow.",
+            "solution": "Architected a decoupled Laravel + Vue 3 (PWA) ERP featuring transactional stock-movement ledgers, automated milestone billing guards, and a LangChain + Gemini Executive AI Briefing engine.",
+            "highlights": [
+                "Executive AI Briefing & Action Hub surfacing pipeline anomalies, stagnant deals, and critical machine stock.",
+                "Milestone billing guards and atomic PostgreSQL inventory audit logs syncing PO/SO stock movements.",
+                "Automated CI/CD deployment via GitHub Actions with offline-ready Vue 3 PWA interface."
+            ],
+            "coreTags": [
+                "Laravel",
                 "Vue 3",
-                "DaisyUI",
+                "PostgreSQL"
+            ],
+            "tags": [
+                "Laravel",
+                "PHP 8+",
+                "Vue 3",
                 "Tailwind CSS",
-                "Python",
-                "FastAPI",
-                "SQLAlchemy",
+                "DaisyUI",
                 "PostgreSQL",
                 "LangChain",
                 "Gemini AI",
                 "GitHub Actions",
-                "CI/CD",
                 "PWA"
             ]
         },
@@ -327,8 +380,30 @@
             "demoNote": "Archived Event Platform — Public live demo is unavailable.",
             "mockup": "/projects/f8-mockup.png",
             "image": "/projects/f8.png",
+            "screenshots": [
+                {
+                    "label": "Showcase Mockup",
+                    "src": "/projects/f8-mockup.png"
+                },
+                {
+                    "label": "Web Interface",
+                    "src": "/projects/f8.png"
+                }
+            ],
             "featured": false,
             "desc": "Developed a comprehensive event operations platform for F8 Makassar, one of Indonesia's largest annual international festivals. The application was designed to streamline festival logistics, enhance visitor engagement, and automate secure access control for the venue.",
+            "challenge": "Managing tens of thousands of festival visitors, vendor registrations, and venue entry checkpoints required a reliable centralized operations portal under tight event timelines.",
+            "solution": "Delivered a lightweight CodeIgniter 3 + MySQL web platform supporting online registration, digital pass validation, and real-time committee logistics tracking.",
+            "highlights": [
+                "Automated digital visitor access and gate verification workflows.",
+                "Centralized schedule, tenant, and festival logistics management dashboard.",
+                "Optimized MySQL queries to sustain peak traffic bursts during festival days."
+            ],
+            "coreTags": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL"
+            ],
             "tags": [
                 "PHP",
                 "CodeIgniter 3",
@@ -346,8 +421,30 @@
             "demoNote": "Private Hospital System — Internal deployment, no public demo.",
             "mockup": "/projects/simrs-mockup.png",
             "image": "/projects/simrs.png",
+            "screenshots": [
+                {
+                    "label": "Showcase Mockup",
+                    "src": "/projects/simrs-mockup.png"
+                },
+                {
+                    "label": "System Interface",
+                    "src": "/projects/simrs.png"
+                }
+            ],
             "featured": false,
-            "desc": "BLUD KONAWE Hospital Information System or SIMRS Blud Konawe is an enterprise software project from CV. Techno Daeng which is used by the Regional Public Service Agency Hospital, Konawe Regency, Southeast Sulawesi, with features such as digital medical records, integration with BPJS Health, patient data, and hospital services.",
+            "desc": "BLUD KONAWE Hospital Information System or SIMRS Blud Konawe is an enterprise software project from CV. Techno Daeng used by the Regional Public Service Agency Hospital, Konawe Regency, Southeast Sulawesi, featuring digital medical records, BPJS Health integration, patient data, and hospital service workflows.",
+            "challenge": "Hospital departments faced manual patient registration delays, disconnected clinical records, and repetitive BPJS claim verification across inpatient and outpatient units.",
+            "solution": "Built an integrated Laravel + PostgreSQL Hospital Information System (SIMRS) connecting patient admissions, electronic medical records, billing, and real-time BPJS Kesehatan REST APIs.",
+            "highlights": [
+                "Direct BPJS Kesehatan API integration automating patient eligibility and SEP verification.",
+                "Unified electronic medical records and polyclinic workflow tracking in PostgreSQL.",
+                "Role-based access controls separating clinical, pharmacy, and administrative modules."
+            ],
+            "coreTags": [
+                "Laravel",
+                "PostgreSQL",
+                "BPJS API"
+            ],
             "tags": [
                 "PHP",
                 "Laravel",
@@ -366,8 +463,30 @@
             "demoNote": "Internal Government Desktop App — Restricted access, no public demo.",
             "mockup": "/projects/ortala-mockup.png",
             "image": "/projects/ortala.png",
+            "screenshots": [
+                {
+                    "label": "Showcase Mockup",
+                    "src": "/projects/ortala-mockup.png"
+                },
+                {
+                    "label": "Desktop UI",
+                    "src": "/projects/ortala.png"
+                }
+            ],
             "featured": false,
-            "desc": "Report management application is a project from the organization and governance section of the Makassar city government. Used to facilitate the creation of workload analysis reports, job evaluation reports, competency standards, and employee ID cards.",
+            "desc": "Report management application built for the Organization and Governance (ORTALA) section of the Makassar City Government to streamline workload analysis reports, job evaluation reports, competency standards, and employee ID card generation.",
+            "challenge": "Compiling standardized civil-service workload analysis (ABK) and job evaluation documents across municipal agencies manually was slow and prone to formatting inconsistencies.",
+            "solution": "Developed a Java Swing + MySQL desktop application integrated with Jasper Reports to automate standardized government report layouts and batch employee ID card printing.",
+            "highlights": [
+                "Pixel-accurate official government PDF/print generation via Jasper Reports templates.",
+                "Automated workload analysis (ABK) and job competency calculation modules.",
+                "Offline-first LAN database architecture tailored for municipal intranet environments."
+            ],
+            "coreTags": [
+                "Java",
+                "MySQL",
+                "Jasper Reports"
+            ],
             "tags": [
                 "Java",
                 "Swing",
@@ -384,8 +503,30 @@
             "demoNote": "Internal Village Government System — Private deployment, no public demo.",
             "mockup": "/projects/bbundang-mockup.png",
             "image": "/projects/bbundang.png",
+            "screenshots": [
+                {
+                    "label": "Showcase Mockup",
+                    "src": "/projects/bbundang-mockup.png"
+                },
+                {
+                    "label": "Web Interface",
+                    "src": "/projects/bbundang.png"
+                }
+            ],
             "featured": false,
-            "desc": "Smart Desa Buhung Bundang is a project from PT Global Connection Indonesia to digitize data from the village government of Buhung Bundang, Bontotiro District, Bulukumba Regency.",
+            "desc": "Smart Desa Buhung Bundang is an e-government initiative developed with PT Global Connection Indonesia to digitize village population records, correspondence, and administrative reporting for Desa Buhung Bundang, Bontotiro District, Bulukumba Regency.",
+            "challenge": "Paper-based demographic registries made it difficult for village administrators to generate accurate population statistics and timely official letters.",
+            "solution": "Implemented a structured CodeIgniter 3 + MySQL web system centralizing resident records, family cards, and one-click correspondence exports.",
+            "highlights": [
+                "Centralized household and citizen database with instant search and filtering.",
+                "Automated generation of standardized village administrative letters.",
+                "Periodic activity and demographic summary reports for district reporting."
+            ],
+            "coreTags": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL"
+            ],
             "tags": [
                 "PHP",
                 "CodeIgniter 3",
@@ -403,8 +544,30 @@
             "demoNote": "Internal Village Government System — Private deployment, no public demo.",
             "mockup": "/projects/lmanai-mockup.png",
             "image": "/projects/lmanai.png",
+            "screenshots": [
+                {
+                    "label": "Showcase Mockup",
+                    "src": "/projects/lmanai-mockup.png"
+                },
+                {
+                    "label": "Web Interface",
+                    "src": "/projects/lmanai.png"
+                }
+            ],
             "featured": false,
-            "desc": "Smart Desa Lebang Manai is a project from PT Global Connection Indonesia to digitize data from the village government of Lebang Manai, Rumbia District, Jeneponto Regency.",
+            "desc": "Smart Desa Lebang Manai is a digital governance platform developed with PT Global Connection Indonesia to modernize citizen data management and public service workflows for Desa Lebang Manai, Rumbia District, Jeneponto Regency.",
+            "challenge": "Village officials needed a dependable digital archive to replace manual ledger books and accelerate public service requests for local residents.",
+            "solution": "Deployed a tailored CodeIgniter 3 + MySQL portal with structured resident profiles, document templates, and simplified operator workflows.",
+            "highlights": [
+                "Digitized village population records and historical correspondence archives.",
+                "Streamlined operator UI enabling non-technical staff to issue letters in minutes.",
+                "Structured MySQL schema supporting district-level administrative audits."
+            ],
+            "coreTags": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL"
+            ],
             "tags": [
                 "PHP",
                 "CodeIgniter 3",
@@ -422,8 +585,30 @@
             "demoNote": "Internal Civil Service Exam Platform — Private intranet, no public demo.",
             "mockup": "/projects/cat-mockup.png",
             "image": "/projects/cat.png",
+            "screenshots": [
+                {
+                    "label": "Showcase Mockup",
+                    "src": "/projects/cat-mockup.png"
+                },
+                {
+                    "label": "Exam Interface",
+                    "src": "/projects/cat.png"
+                }
+            ],
             "featured": false,
-            "desc": "Computer Assisted Test is a project from PT Global Connection Indonesia for UPT assessment, potential and competence of the regional civil service agency of South Sulawesi.",
+            "desc": "Computer Assisted Test (CAT) platform built with PT Global Connection Indonesia for UPT Penilaian Potensi dan Kompetensi, Regional Civil Service Agency (BKD) of South Sulawesi.",
+            "challenge": "Paper-based civil service competency assessments were time-consuming to grade, vulnerable to scoring errors, and difficult to audit across large cohorts.",
+            "solution": "Built a timed, browser-based examination engine with randomized question banks, live countdown synchronization, and instant automated competency scoring.",
+            "highlights": [
+                "Real-time exam session timer with automatic answer persistence against network drops.",
+                "Configurable question banks and weighted competency scoring rubrics.",
+                "Instant post-exam score sheets and exportable assessment reports for BKD examiners."
+            ],
+            "coreTags": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL"
+            ],
             "tags": [
                 "PHP",
                 "CodeIgniter 3",
@@ -441,8 +626,30 @@
             "demoNote": "Private Corporate Desktop App — Internal deployment, no public demo.",
             "mockup": "/projects/accounting-mockup.png",
             "image": "/projects/accounting.png",
+            "screenshots": [
+                {
+                    "label": "Showcase Mockup",
+                    "src": "/projects/accounting-mockup.png"
+                },
+                {
+                    "label": "Ledger Interface",
+                    "src": "/projects/accounting.png"
+                }
+            ],
             "featured": false,
-            "desc": "Accounting Information System is a project of PT Global Connection Indonesia for PT Alhikmah Trans. Developed to make recording financial reports faster and more efficient.",
+            "desc": "Accounting Information System developed with PT Global Connection Indonesia for PT Alhikmah Trans to automate daily bookkeeping, general ledger reconciliation, and executive financial reporting.",
+            "challenge": "Manual spreadsheet bookkeeping caused monthly closing delays and reconciliation mismatches across transportation operations and expense accounts.",
+            "solution": "Engineered a Java Swing + MySQL desktop accounting suite with double-entry journal validation and automated Jasper Reports financial statements.",
+            "highlights": [
+                "Double-entry journal validation ensuring balanced debits and credits at entry time.",
+                "One-click general ledger, trial balance, and profit-and-loss report generation.",
+                "Reliable local MySQL storage tailored for fast daily finance-team workflows."
+            ],
+            "coreTags": [
+                "Java",
+                "MySQL",
+                "Jasper Reports"
+            ],
             "tags": [
                 "Java",
                 "Swing",

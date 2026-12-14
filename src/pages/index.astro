@@ -63,28 +63,19 @@ const {
                     </div>
                 </div>
 
-                <!-- Bottom Royal Blue Half: Location + Availability + Globe + Barcode -->
+                <!-- Bottom Royal Blue Half: Editorial Tagline + Globe + Barcode (No duplicated Hero status text) -->
                 <div
                     class="bg-[#0A3C9F] text-[#F4EFE6] flex-1 flex flex-col items-center justify-between py-8"
                 >
                     <!-- Top White Vertical Tick Line -->
                     <div class="w-[1.5px] h-9 bg-white/75"></div>
 
-                    <!-- Vertical Text 1: BASED IN MAKASSAR, WORKING WORLDWIDE -->
-                    <div class="my-6">
+                    <!-- Vertical Tagline -->
+                    <div class="my-auto">
                         <span
                             class="vertical-text text-[10px] font-medium tracking-[0.24em] text-white/90 uppercase whitespace-nowrap"
                         >
-                            {profile.sidebarLocation || "BASED IN MAKASSAR, WORKING WORLDWIDE"}
-                        </span>
-                    </div>
-
-                    <!-- Vertical Text 2: AVAILABLE FOR FREELANCE & FULL-TIME -->
-                    <div class="my-6">
-                        <span
-                            class="vertical-text text-[10px] font-medium tracking-[0.24em] text-white/90 uppercase whitespace-nowrap"
-                        >
-                            {profile.sidebarAvailability || "AVAILABLE FOR FREELANCE & FULL-TIME"}
+                            {profile.sidebarTagline || "ENGINEERING SCALABLE SYSTEMS · 2016 — 2026"}
                         </span>
                     </div>
 
@@ -137,22 +128,6 @@ const {
             <!-- RIGHT MAIN EDITORIAL CONTENT COLUMN -->
             <main id="content" class="flex flex-col min-w-0">
                 <Header profile={profile} />
-
-                <!-- Mobile Editorial Info Ribbon (Preserves Desktop Royal Blue Sidebar Info on Mobile) -->
-                <div class="lg:hidden bg-[#0A3C9F] text-[#F4EFE6] px-5 sm:px-10 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[9.5px] sm:text-[10.5px] font-medium tracking-[0.14em] uppercase">
-                    <span class="inline-flex items-center gap-1.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-3.5 h-3.5 text-white/85 shrink-0">
-                            <circle cx="12" cy="12" r="10" />
-                            <ellipse cx="12" cy="12" rx="4.5" ry="10" />
-                            <line x1="2" y1="12" x2="22" y2="12" />
-                        </svg>
-                        <span>{profile.sidebarLocation || "BASED IN MAKASSAR, WORKING WORLDWIDE"}</span>
-                    </span>
-                    <span class="text-[#D4C3B0] font-semibold">
-                        {profile.sidebarAvailability || "AVAILABLE FOR FREELANCE & FULL-TIME"}
-                    </span>
-                </div>
-
                 <Projects projects={projects} />
                 <Experience
                     services={services}
@@ -165,58 +140,97 @@ const {
         </div>
     </div>
 
-    <!-- PROJECT INSPECT MODAL (Editorial Mockup Preview with Smooth Transition) -->
-    <div
+    <!-- MINI CASE STUDY MODAL (Native <dialog> with Light Dismiss + ESC + Focus Management) -->
+    <dialog
         id="project-modal"
-        class="editorial-modal fixed inset-0 z-[10000] bg-[#071D49]/80 backdrop-blur-xs items-center justify-center p-3 sm:p-6"
-        data-open="false"
-        role="dialog"
-        aria-modal="true"
-        aria-hidden="true"
+        closedby="any"
         aria-labelledby="modal-project-title"
+        class="editorial-dialog m-auto p-0 bg-transparent max-w-4xl w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-h-[92vh] overflow-visible"
     >
         <div
-            class="editorial-modal-panel bg-[#F4EFE6] border border-[#CFC6B8] rounded-xl max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
+            class="editorial-modal-panel bg-[#F4EFE6] border border-[#CFC6B8] rounded-xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
         >
             <!-- Modal Header -->
-            <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#CFC6B8] bg-[#EFE8DC]">
+            <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#CFC6B8] bg-[#EFE8DC] shrink-0">
                 <div class="min-w-0">
                     <span
                         id="modal-project-category"
                         class="text-[9.5px] sm:text-[10px] font-bold tracking-[0.14em] sm:tracking-[0.16em] text-[#0A3C9F] uppercase block truncate"
                     ></span>
-                    <h3
+                    <h1
                         id="modal-project-title"
-                        class="text-base sm:text-lg font-extrabold tracking-[0.05em] text-[#0A3C9F] uppercase truncate"
-                    ></h3>
+                        class="text-base sm:text-xl font-extrabold tracking-[0.05em] text-[#0A3C9F] uppercase truncate"
+                    ></h1>
                 </div>
-                <button
-                    type="button"
-                    id="close-project-modal"
-                    class="text-[#0A3C9F] hover:text-[#072D7A] hover:rotate-90 transition-all duration-300 p-1.5 cursor-pointer shrink-0"
-                    aria-label="Close modal"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
+                <form method="dialog">
+                    <button
+                        type="submit"
+                        id="close-project-modal"
+                        class="text-[#0A3C9F] hover:text-[#072D7A] hover:rotate-90 transition-all duration-300 p-1.5 cursor-pointer shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-[#0A3C9F]"
+                        aria-label="Close case study modal"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </form>
             </div>
 
             <!-- Modal Body -->
-            <div class="overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-5">
-                <div class="rounded-lg overflow-hidden bg-[#C7B6A2] border border-[#CFC6B8] max-h-[45vh] sm:max-h-[55vh] flex items-center justify-center">
-                    <img
-                        id="modal-project-image"
-                        src=""
-                        alt=""
-                        class="modal-image-reveal max-h-[45vh] sm:max-h-[55vh] w-auto object-contain"
-                    />
+            <div class="overflow-y-auto p-4 sm:p-6 space-y-5">
+                <!-- Screenshot Preview + Tab Switcher -->
+                <div class="space-y-2.5">
+                    <div
+                        id="modal-screenshot-tabs"
+                        class="hidden flex-wrap items-center gap-2"
+                        role="tablist"
+                        aria-label="Project screenshots"
+                    ></div>
+
+                    <div class="rounded-lg overflow-hidden bg-[#C7B6A2]/45 border border-[#CFC6B8] aspect-[16/10] max-h-[46vh] w-full flex items-center justify-center">
+                        <img
+                            id="modal-project-image"
+                            src=""
+                            alt=""
+                            class="w-full h-full object-contain bg-[#EAE2D6]"
+                        />
+                    </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                    <div class="space-y-3 flex-1">
-                        <p id="modal-project-desc" class="text-xs sm:text-sm text-[#2A2E35] leading-relaxed"></p>
-                        <div id="modal-project-tags" class="flex flex-wrap gap-1.5 pt-1"></div>
+                <!-- Summary -->
+                <p id="modal-project-desc" class="text-xs sm:text-sm text-[#2A2E35] leading-relaxed"></p>
+
+                <!-- 2-Column Case Study Grid: 01. The Challenge & 02. Architecture & Solution -->
+                <div id="modal-case-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-lg bg-[#EFE8DC]/80 border border-[#CFC6B8] p-4">
+                        <span class="block text-[10px] font-extrabold tracking-[0.16em] text-[#0A3C9F] uppercase mb-1.5">
+                            01. The Challenge
+                        </span>
+                        <p id="modal-project-challenge" class="text-xs sm:text-[13px] text-[#2A2E35] leading-[1.6]"></p>
+                    </div>
+                    <div class="rounded-lg bg-[#EFE8DC]/80 border border-[#CFC6B8] p-4">
+                        <span class="block text-[10px] font-extrabold tracking-[0.16em] text-[#0A3C9F] uppercase mb-1.5">
+                            02. Architecture &amp; Solution
+                        </span>
+                        <p id="modal-project-solution" class="text-xs sm:text-[13px] text-[#2A2E35] leading-[1.6]"></p>
+                    </div>
+                </div>
+
+                <!-- Key Engineering Highlights (3 points) -->
+                <div id="modal-highlights-wrap" class="rounded-lg border border-[#CFC6B8] bg-[#F4EFE6] p-4">
+                    <span class="block text-[10px] font-extrabold tracking-[0.16em] text-[#0A3C9F] uppercase mb-2.5">
+                        Key Engineering Highlights
+                    </span>
+                    <ul id="modal-project-highlights" class="space-y-2"></ul>
+                </div>
+
+                <!-- Footer: Full Tech Stack Badges + Live Link / Private Deployment Label -->
+                <div class="pt-3 border-t border-[#CFC6B8] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div class="space-y-2 flex-1 min-w-0">
+                        <span class="block text-[10px] font-extrabold tracking-[0.14em] text-[#0A3C9F]/75 uppercase">
+                            Tech Stack
+                        </span>
+                        <div id="modal-project-tags" class="flex flex-wrap gap-1.5"></div>
                     </div>
 
                     <a
@@ -227,57 +241,52 @@ const {
                         class="hidden w-full sm:w-auto items-center justify-center gap-2 bg-[#0A3C9F] text-[#F4EFE6] text-xs font-bold tracking-[0.12em] uppercase px-5 py-3 rounded-lg hover:bg-[#072D7A] transition-colors shrink-0"
                     >
                         <span>Visit Live Project</span>
-                        <span>↗</span>
+                        <span aria-hidden="true">↗</span>
                     </a>
 
                     <div
                         id="modal-project-no-demo"
-                        class="hidden w-full sm:w-auto items-start gap-2.5 bg-[#EFE8DC] border border-[#CFC6B8] text-[#3A3F47] px-4 py-3 rounded-lg sm:max-w-[260px] shrink-0"
+                        class="hidden w-full sm:w-auto items-center gap-2.5 bg-[#EFE8DC] border border-[#CFC6B8] text-[#2A2E35] px-4 py-2.5 rounded-lg shrink-0"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#0A3C9F] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#0A3C9F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                         </svg>
-                        <div>
-                            <span class="block text-[10px] font-extrabold tracking-[0.12em] uppercase text-[#0A3C9F]">
-                                No Public Live Demo
-                            </span>
-                            <p id="modal-project-demo-note" class="text-[11px] leading-snug text-[#3A3F47] mt-0.5">
-                                Private / internal deployment. Preview screenshots only.
-                            </p>
-                        </div>
+                        <span id="modal-project-demo-note" class="text-[11px] font-bold tracking-[0.06em] uppercase text-[#0A3C9F]">
+                            Private / Internal Enterprise Deployment
+                        </span>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
-    <!-- BIO & FULL STORY MODAL -->
-    <div
+    <!-- BIO & FULL STORY MODAL (Native <dialog>) -->
+    <dialog
         id="bio-modal"
-        class="editorial-modal fixed inset-0 z-[10000] bg-[#071D49]/80 backdrop-blur-xs items-center justify-center p-3 sm:p-6"
-        data-open="false"
-        role="dialog"
-        aria-modal="true"
-        aria-hidden="true"
+        closedby="any"
+        aria-labelledby="bio-modal-title"
+        class="editorial-dialog m-auto p-0 bg-transparent max-w-xl w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-h-[90vh] overflow-visible"
     >
-        <div class="editorial-modal-panel bg-[#F4EFE6] border border-[#CFC6B8] rounded-xl max-w-xl w-full p-5 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <button
-                type="button"
-                id="close-bio-modal"
-                class="absolute top-4 right-4 sm:top-5 sm:right-5 text-[#0A3C9F] hover:text-[#072D7A] hover:rotate-90 transition-all duration-300 p-1 cursor-pointer"
-                aria-label="Close story modal"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
+        <div class="editorial-modal-panel bg-[#F4EFE6] border border-[#CFC6B8] rounded-xl w-full p-5 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <form method="dialog">
+                <button
+                    type="submit"
+                    id="close-bio-modal"
+                    class="absolute top-4 right-4 sm:top-5 sm:right-5 text-[#0A3C9F] hover:text-[#072D7A] hover:rotate-90 transition-all duration-300 p-1 cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-[#0A3C9F]"
+                    aria-label="Close story modal"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </form>
             <span class="text-[10.5px] sm:text-[11px] font-bold tracking-[0.18em] sm:tracking-[0.2em] text-[#0A3C9F] uppercase">
                 ABOUT MUHAMMAD MAHATIR
             </span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-[#0A3C9F] mt-1 mb-3.5 sm:mb-4 pr-6">
+            <h1 id="bio-modal-title" class="font-serif text-2xl sm:text-3xl text-[#0A3C9F] mt-1 mb-3.5 sm:mb-4 pr-6">
                 Bridging Technical Logic &amp; Real-World Impact
-            </h3>
+            </h1>
             <p class="text-xs sm:text-[15px] text-[#2A2E35] leading-relaxed">
                 {profile.bio}
             </p>
@@ -295,9 +304,27 @@ const {
                 </a>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <script>
+        interface CaseStudyScreenshot {
+            label: string;
+            src: string;
+        }
+
+        interface CaseStudyData {
+            title: string;
+            category: string;
+            desc: string;
+            challenge: string;
+            solution: string;
+            highlights: string[];
+            url: string;
+            demoNote: string;
+            screenshots: CaseStudyScreenshot[];
+            tags: string[];
+        }
+
         // 1. Toggle All Projects Archive (Smooth Drawer Expand/Collapse + Staggered Card Reveal)
         const toggleProjectsBtn = document.getElementById("toggle-all-projects");
         const archiveSection = document.getElementById("all-projects-archive");
@@ -309,7 +336,6 @@ const {
             const isOpen = archiveSection.getAttribute("data-open") === "true";
 
             if (!isOpen) {
-                // Re-trigger staggered entrance animation cleanly each time archive opens
                 archiveSection.querySelectorAll(".archive-card-item").forEach((card) => {
                     const el = card as HTMLElement;
                     el.style.animation = "none";
@@ -394,7 +420,6 @@ const {
             }
             const listRect = expTimelineList.getBoundingClientRect();
             const itemRect = targetItem.getBoundingClientRect();
-            // Align bottom of active blue rail with the center of the item's numbered node (top + 25px)
             const targetHeight = Math.max(12, itemRect.top - listRect.top + 10);
             expRailActive.style.height = `${targetHeight}px`;
             expRailActive.classList.remove("opacity-0");
@@ -447,7 +472,6 @@ const {
                 item.classList.add("exp-card-animate");
             });
 
-            // Sync blue rail to currently open item (or hide when all collapsed)
             const openItem = document.querySelector('.exp-accordion-item[data-open="true"]');
             requestAnimationFrame(() => updateActiveRailToItem(openItem));
         };
@@ -462,7 +486,6 @@ const {
             trigger?.addEventListener("click", () => {
                 const isAlreadyOpen = item.getAttribute("data-open") === "true";
 
-                // Close all items first (clean single-open editorial behavior)
                 expItems.forEach((el) => {
                     el.setAttribute("data-open", "false");
                     el.classList.remove("bg-[#EFE8DC]/85", "border-[#0A3C9F]/30", "shadow-[0_2px_10px_rgba(10,60,159,0.05)]");
@@ -474,7 +497,6 @@ const {
                     node?.classList.add("bg-[#F4EFE6]", "text-[#0A3C9F]", "border", "border-[#0A3C9F]/45");
                 });
 
-                // Open clicked item if it wasn't already open
                 if (!isAlreadyOpen) {
                     item.setAttribute("data-open", "true");
                     item.classList.remove("bg-[#F4EFE6]", "border-[#CFC6B8]/80");
@@ -609,41 +631,147 @@ const {
 
         startProcessAutoCycle();
 
-        // 3. Project Details Modal
-        const projectModal = document.getElementById("project-modal");
-        const modalImg = document.getElementById("modal-project-image") as HTMLImageElement;
+        // 3. Light-dismiss fallback for browsers without native <dialog closedby="any"> (e.g., Safari)
+        if (!("closedBy" in HTMLDialogElement.prototype)) {
+            const isOutsideDialog = (e: PointerEvent, dialog: HTMLDialogElement) => {
+                const r = dialog.getBoundingClientRect();
+                return (
+                    e.clientX < r.left ||
+                    e.clientX > r.right ||
+                    e.clientY < r.top ||
+                    e.clientY > r.bottom
+                );
+            };
+            document
+                .querySelectorAll<HTMLDialogElement>('dialog[closedby="any"]')
+                .forEach((dialog) => {
+                    let pressedOutside = false;
+                    dialog.addEventListener("pointerdown", (e) => {
+                        pressedOutside = isOutsideDialog(e, dialog);
+                    });
+                    dialog.addEventListener("pointerup", (e) => {
+                        if (pressedOutside && isOutsideDialog(e, dialog)) {
+                            dialog.close();
+                        }
+                    });
+                });
+        }
+
+        // 4. Mini Case Study Modal (<dialog>)
+        const projectModal = document.getElementById("project-modal") as HTMLDialogElement | null;
+        const modalImg = document.getElementById("modal-project-image") as HTMLImageElement | null;
+        const modalScreenshotTabs = document.getElementById("modal-screenshot-tabs");
         const modalTitle = document.getElementById("modal-project-title");
         const modalCategory = document.getElementById("modal-project-category");
         const modalDesc = document.getElementById("modal-project-desc");
+        const modalCaseGrid = document.getElementById("modal-case-grid");
+        const modalChallenge = document.getElementById("modal-project-challenge");
+        const modalSolution = document.getElementById("modal-project-solution");
+        const modalHighlightsWrap = document.getElementById("modal-highlights-wrap");
+        const modalHighlights = document.getElementById("modal-project-highlights");
         const modalTags = document.getElementById("modal-project-tags");
-        const modalLink = document.getElementById("modal-project-link") as HTMLAnchorElement;
+        const modalLink = document.getElementById("modal-project-link") as HTMLAnchorElement | null;
         const modalNoDemo = document.getElementById("modal-project-no-demo");
         const modalDemoNote = document.getElementById("modal-project-demo-note");
-        const closeProjectBtn = document.getElementById("close-project-modal");
+
+        const renderScreenshotTabs = (screenshots: CaseStudyScreenshot[], title: string) => {
+            if (!modalScreenshotTabs || !modalImg) return;
+            modalScreenshotTabs.innerHTML = "";
+
+            const setActiveShot = (index: number) => {
+                const shot = screenshots[index];
+                if (!shot) return;
+                modalImg.src = shot.src;
+                modalImg.alt = `${title} — ${shot.label}`;
+
+                modalScreenshotTabs.querySelectorAll("button").forEach((btn, idx) => {
+                    const isActive = idx === index;
+                    btn.setAttribute("aria-selected", isActive ? "true" : "false");
+                    if (isActive) {
+                        btn.className =
+                            "px-3 py-1.5 rounded-md text-[10.5px] font-bold tracking-[0.1em] uppercase bg-[#0A3C9F] text-[#F4EFE6] border border-[#0A3C9F] transition-colors cursor-pointer";
+                    } else {
+                        btn.className =
+                            "px-3 py-1.5 rounded-md text-[10.5px] font-bold tracking-[0.1em] uppercase bg-[#EFE8DC] text-[#0A3C9F] border border-[#CFC6B8] hover:border-[#0A3C9F]/50 transition-colors cursor-pointer";
+                    }
+                });
+            };
+
+            if (screenshots.length > 1) {
+                modalScreenshotTabs.classList.remove("hidden");
+                modalScreenshotTabs.classList.add("flex");
+                screenshots.forEach((shot, idx) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.role = "tab";
+                    btn.textContent = shot.label;
+                    btn.addEventListener("click", () => setActiveShot(idx));
+                    modalScreenshotTabs.appendChild(btn);
+                });
+                setActiveShot(0);
+            } else {
+                modalScreenshotTabs.classList.add("hidden");
+                modalScreenshotTabs.classList.remove("flex");
+                if (screenshots[0]) {
+                    modalImg.src = screenshots[0].src;
+                    modalImg.alt = title;
+                }
+            }
+        };
 
         document.querySelectorAll(".project-card-trigger").forEach((card) => {
             card.addEventListener("click", () => {
                 const el = card as HTMLElement;
-                const mockupSrc = el.dataset.projectMockup || el.dataset.projectRaw || "";
+                const rawJson = el.dataset.caseStudy;
+                if (!rawJson || !projectModal) return;
 
-                if (modalImg) modalImg.src = mockupSrc;
-                if (modalTitle) modalTitle.textContent = el.dataset.projectTitle || "";
-                if (modalCategory) modalCategory.textContent = el.dataset.projectCategory || "";
-                if (modalDesc) modalDesc.textContent = el.dataset.projectDesc || "";
+                let study: CaseStudyData;
+                try {
+                    study = JSON.parse(rawJson) as CaseStudyData;
+                } catch {
+                    return;
+                }
+
+                if (modalTitle) modalTitle.textContent = study.title;
+                if (modalCategory) modalCategory.textContent = study.category;
+                if (modalDesc) modalDesc.textContent = study.desc;
+
+                renderScreenshotTabs(study.screenshots || [], study.title);
+
+                if (modalCaseGrid && modalChallenge && modalSolution) {
+                    const hasCase = Boolean(study.challenge || study.solution);
+                    modalCaseGrid.classList.toggle("hidden", !hasCase);
+                    modalChallenge.textContent = study.challenge || "";
+                    modalSolution.textContent = study.solution || "";
+                }
+
+                if (modalHighlightsWrap && modalHighlights) {
+                    modalHighlights.innerHTML = "";
+                    const items = (study.highlights || []).slice(0, 3);
+                    modalHighlightsWrap.classList.toggle("hidden", items.length === 0);
+                    items.forEach((point) => {
+                        const li = document.createElement("li");
+                        li.className = "flex items-start gap-2.5 text-xs sm:text-[13px] text-[#2A2E35] leading-[1.55]";
+                        li.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#0A3C9F] mt-[7px] shrink-0" aria-hidden="true"></span>`;
+                        const span = document.createElement("span");
+                        span.textContent = point;
+                        li.appendChild(span);
+                        modalHighlights.appendChild(li);
+                    });
+                }
 
                 if (modalTags) {
                     modalTags.innerHTML = "";
-                    const tags = (el.dataset.projectTags || "").split(",").filter(Boolean);
-                    tags.forEach((t, idx) => {
+                    (study.tags || []).forEach((t, idx) => {
                         const badge = document.createElement("span");
                         badge.className = "modal-tag-animate text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded bg-[#0A3C9F]/10 text-[#0A3C9F]";
-                        badge.style.animationDelay = `${100 + idx * 35}ms`;
+                        badge.style.animationDelay = `${80 + idx * 30}ms`;
                         badge.textContent = t;
                         modalTags.appendChild(badge);
                     });
                 }
 
-                const url = (el.dataset.projectUrl || "").trim();
+                const url = (study.url || "").trim();
                 const hasLiveDemo = Boolean(url && url !== "#");
 
                 if (modalLink && modalNoDemo) {
@@ -661,56 +789,64 @@ const {
                         modalNoDemo.classList.add("flex");
                         if (modalDemoNote) {
                             modalDemoNote.textContent =
-                                el.dataset.projectDemoNote ||
-                                "Private / internal deployment — public live demo is unavailable.";
+                                study.demoNote || "Private / Internal Enterprise Deployment";
                         }
                     }
                 }
 
-                projectModal?.setAttribute("data-open", "true");
-                projectModal?.setAttribute("aria-hidden", "false");
-                document.body.style.overflow = "hidden";
+                projectModal.showModal();
             });
         });
 
-        const closeProjectModal = () => {
-            if (projectModal?.getAttribute("data-open") !== "true") return;
-            projectModal.setAttribute("data-open", "false");
-            projectModal.setAttribute("aria-hidden", "true");
-            document.body.style.overflow = "";
-        };
-
-        closeProjectBtn?.addEventListener("click", closeProjectModal);
-        projectModal?.addEventListener("click", (e) => {
-            if (e.target === projectModal) closeProjectModal();
-        });
-
-        // 4. Full Bio Modal
-        const bioModal = document.getElementById("bio-modal");
+        // 5. Full Bio Modal (<dialog>)
+        const bioModal = document.getElementById("bio-modal") as HTMLDialogElement | null;
         const openBioBtn = document.getElementById("open-bio-modal");
-        const closeBioBtn = document.getElementById("close-bio-modal");
-
-        const closeBioModal = () => {
-            if (bioModal?.getAttribute("data-open") !== "true") return;
-            bioModal.setAttribute("data-open", "false");
-            bioModal.setAttribute("aria-hidden", "true");
-            document.body.style.overflow = "";
-        };
 
         openBioBtn?.addEventListener("click", () => {
-            bioModal?.setAttribute("data-open", "true");
-            bioModal?.setAttribute("aria-hidden", "false");
-            document.body.style.overflow = "hidden";
-        });
-        closeBioBtn?.addEventListener("click", closeBioModal);
-        bioModal?.addEventListener("click", (e) => {
-            if (e.target === bioModal) closeBioModal();
+            bioModal?.showModal();
         });
 
-        window.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
-                closeProjectModal();
-                closeBioModal();
+        // 6. Contact Section Copy Email Button ("Copied!" for 2 seconds)
+        const copyEmailBtn = document.getElementById("copy-email-btn") as HTMLButtonElement | null;
+        const copyEmailLabel = document.getElementById("copy-email-label");
+        let copyResetTimer: number | undefined;
+
+        copyEmailBtn?.addEventListener("click", async () => {
+            const emailToCopy = copyEmailBtn.dataset.email || "atir417@gmail.com";
+            let copied = false;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(emailToCopy);
+                    copied = true;
+                } catch {
+                    copied = false;
+                }
+            }
+
+            if (!copied) {
+                const textarea = document.createElement("textarea");
+                textarea.value = emailToCopy;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand("copy");
+                    copied = true;
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            }
+
+            if (copied && copyEmailLabel) {
+                if (copyResetTimer) window.clearTimeout(copyResetTimer);
+                copyEmailLabel.textContent = "Copied!";
+                copyEmailBtn.classList.add("bg-emerald-500/25", "border-emerald-300/60", "text-emerald-100");
+                copyResetTimer = window.setTimeout(() => {
+                    copyEmailLabel.textContent = "Copy Email";
+                    copyEmailBtn.classList.remove("bg-emerald-500/25", "border-emerald-300/60", "text-emerald-100");
+                }, 2000);
             }
         });
     </script>
